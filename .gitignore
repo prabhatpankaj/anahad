@@ -1,0 +1,51 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# ---- Secrets / local config ----
+.env
+*.key
+*.pem
+.huggingface/
+.cache/
+
+# ---- Large data: never commit (rebuild with tools/) ----
+data/
+*.wav
+*.flac
+*.mp3
+*.ogg
+
+# ---- Model weights: distributed via Hugging Face, not git ----
+# (See voices/README.md for how to fetch them.)
+*.pt
+*.pth
+*.onnx
+*.bin
+*.npz
+voices/_archive/
+
+# ---- Third-party reference (GPL-3.0, study only, never redistribute) ----
+reference/

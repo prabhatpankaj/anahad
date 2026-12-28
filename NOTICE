@@ -1,0 +1,53 @@
+Anahad
+Copyright 2026 The Anahad Authors
+
+This product includes software developed by The Anahad Authors, licensed under
+the Apache License, Version 2.0 (see LICENSE).
+
+================================================================================
+Attributions and third-party components
+================================================================================
+
+Anahad is a text-to-speech model and toolkit for English, Hindi, and
+code-switched Hinglish. It builds on the following works. Each remains under its
+own license; only Anahad's own code and the trained weights it ships are covered
+by Apache-2.0.
+
+Runtime components
+------------------
+* Vocos — neural iSTFT vocoder (decoder used at inference).
+    License: MIT.  https://github.com/gemelo-ai/vocos
+* misaki — English grapheme-to-phoneme (used via the Kokoro pipeline).
+    License: Apache-2.0 / MIT.  https://github.com/hexgrad/misaki
+* PyTorch (BSD-3-Clause), NumPy (BSD), SciPy (BSD), soundfile / libsndfile
+    (BSD / LGPL-2.1).
+
+Optional runtime component — IMPORTANT (GPL)
+--------------------------------------------
+* espeak-ng — used for Hindi and out-of-vocabulary grapheme-to-phoneme at
+    runtime, through the Kokoro/phonemizer pipeline.
+    License: GPL-3.0-or-later.  https://github.com/espeak-ng/espeak-ng
+
+    espeak-ng is NOT bundled with Anahad. It is an optional system dependency
+    that the user installs separately (e.g. `brew install espeak-ng`). The
+    Hindi/OOV phoneme path requires it; English runs without it. Users who need
+    a fully permissive stack can supply an espeak-free G2P for Hindi. If you
+    distribute a combined work that includes espeak-ng, that combination is
+    subject to the GPL-3.0.
+
+Training-time components (used to create the weights; not shipped)
+-----------------------------------------------------------------
+* Kokoro-82M — teacher model. Its synthesized speech was used as the target to
+    distill Anahad's acoustic model.
+    License: Apache-2.0.  https://huggingface.co/hexgrad/Kokoro-82M
+* Tatoeba — English and Hindi sentences used as text prompts when building the
+    training corpus.
+    License: CC-BY 2.0 FR.  https://tatoeba.org/  Attribution: © Tatoeba
+    contributors, used under CC-BY. The corpus itself is not redistributed;
+    rebuild it with the scripts in tools/.
+
+Study-only reference (never redistributed)
+------------------------------------------
+* sanoTTS — studied as the original inspiration for the DSP track. Its code is
+    GPL-3.0 and is NOT copied into or distributed with Anahad.
+    https://github.com/ampixa/sanoTTS
