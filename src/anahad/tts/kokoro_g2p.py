@@ -30,7 +30,8 @@ _pipes: dict[str, object] = {}
 def _pipe(lang: str):
     if lang not in _pipes:
         from kokoro import KPipeline
-        _pipes[lang] = KPipeline(lang_code=_LANG_CODE[lang])
+        # model=False: load the G2P frontend only, not the Kokoro-82M acoustic model (we only phonemize).
+        _pipes[lang] = KPipeline(lang_code=_LANG_CODE[lang], model=False)
     return _pipes[lang]
 
 
