@@ -28,7 +28,7 @@ class Anahad:
     @torch.no_grad()
     def say(self, text, lang="en", speed=1.0):
         """lang: 'en', 'hi', or 'mixed'/'auto' for code-switched Hinglish (per-word script routing)."""
-        from . import kokoro_g2p                               # exact Kokoro phonemes (lazy: heavy import)
+        from . import kokoro_g2p  # exact Kokoro phonemes (lazy: heavy import)
         ps = (kokoro_g2p.phonemes_mixed(text) if lang in ("mixed", "auto")
               else kokoro_g2p.phonemes(text, lang))
         ids = torch.tensor(ipa.encode(ps, self.vocab), dtype=torch.long, device=self.device)

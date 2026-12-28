@@ -28,8 +28,10 @@ if not hasattr(torch.jit, "script"):
     torch.jit.script = lambda obj=None, *a, **k: (obj if obj is not None else (lambda f: f))
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from build_corpus import EN_SENTENCES as EN_BASE  # noqa: E402
+from build_corpus import HI_SENTENCES as HI_BASE
+
 from anahad.tts import ipa  # noqa: E402
-from build_corpus import EN_SENTENCES as EN_BASE, HI_SENTENCES as HI_BASE  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "data", "corpus_v3")

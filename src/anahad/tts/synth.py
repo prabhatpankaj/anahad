@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import math
 import wave
+
 import numpy as np
 
 SR = 24_000          # output sample rate

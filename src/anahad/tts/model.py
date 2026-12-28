@@ -20,12 +20,13 @@ whole phonemes->audio path can be exercised before any training exists.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
+
 import numpy as np
 
-from . import synth
 from . import phonemes as ph
+from . import synth
 
 N_CTRL = synth.N_CTRL  # 66
 
@@ -159,7 +160,7 @@ class Model:
                           for k, v in a.items()})
 
     @classmethod
-    def load_npz(cls, path: str) -> "Model":
+    def load_npz(cls, path: str) -> Model:
         z = np.load(path, allow_pickle=False)
         vocab, e, d, kern, mult, n_tok, n_frm = (int(x) for x in z["cfg"])
         cfg = Config(vocab=vocab, e=e, d=d, kern=kern, mult=mult, n_tok=n_tok, n_frm=n_frm)
@@ -180,7 +181,7 @@ class Model:
 
     # ---- construction ----
     @classmethod
-    def random(cls, cfg: Config, seed: int = 0) -> "Model":
+    def random(cls, cfg: Config, seed: int = 0) -> Model:
         rng = np.random.default_rng(seed)
         d, e, mult, k = cfg.d, cfg.e, cfg.mult, cfg.kern
 

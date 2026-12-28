@@ -11,11 +11,10 @@ will load it instead of the random model.
 from __future__ import annotations
 
 import argparse
-import numpy as np
 
 from . import g2p, synth
 from . import phonemes as ph
-from .model import Model, Config
+from .model import Config, Model
 
 
 def synthesize(text: str, lang: str, *, backend: str = "rules", voice: str | None = None,

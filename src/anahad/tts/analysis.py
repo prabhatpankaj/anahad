@@ -140,7 +140,8 @@ def resynthesize(audio: np.ndarray, sr: int = SR, seed: int = 7) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    import wave, os
+    import os
+    import wave
     for name in ("en_hello", "hi_namaste"):
         p = os.path.join(os.path.dirname(__file__), "..", "..", "data", "ref", f"{name}.wav")
         p = os.path.abspath(p)

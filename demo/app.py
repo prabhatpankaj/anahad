@@ -3,9 +3,10 @@
 Type text, pick a language, and hear it. Weights load once from the Anahad model
 repo on Hugging Face.
 """
-import numpy as np
 import gradio as gr
+import numpy as np
 from huggingface_hub import hf_hub_download
+
 from anahad.tts import Anahad
 
 MODEL_REPO = "prabhatpankaj/anahad-tts"

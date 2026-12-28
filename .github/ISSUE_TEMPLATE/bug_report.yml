@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a problem with Anahad
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to file a bug! Please fill in the sections below.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+      placeholder: Synthesizing "…" produced silence / wrong pronunciation / an error.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: A minimal command or code snippet, and the input text + language.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Anahad version / commit
+      placeholder: "0.1.0 or a commit hash"
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - English (en)
+        - Hindi (hi)
+        - Hinglish / mixed
+        - auto
+        - Not applicable
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, and whether espeak-ng is installed.
+      placeholder: "macOS 14, Python 3.11, espeak-ng 1.51"
+    validations:
+      required: false

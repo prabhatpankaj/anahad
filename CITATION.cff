@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Anahad in your research or product, please cite it as below."
+title: "Anahad: a small open text-to-speech model for English, Hindi, and Hinglish"
+abstract: >-
+  Anahad TTS is a 2.3M-parameter ConvNeXt-1D acoustic model distilled from
+  Kokoro-82M, paired with a Vocos iSTFT vocoder, for English, Hindi, and
+  code-switched Hinglish speech synthesis. It is the first member of the Anahad
+  voice and language AI family.
+type: software
+authors:
+  - name: "The Anahad Authors"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/prabhatpankaj/anahad"
+url: "https://huggingface.co/prabhatpankaj/anahad-tts"
+keywords:
+  - text-to-speech
+  - tts
+  - hindi
+  - english
+  - hinglish
+  - speech-synthesis
+  - vocos
+  - kokoro

@@ -16,8 +16,8 @@ Public API:
 from __future__ import annotations
 
 import re
-from . import phonemes as ph
 
+from . import phonemes as ph
 
 # ============================ HINDI (Devanagari) ============================
 _H_CONS = {
@@ -152,7 +152,7 @@ def _english_word(word: str) -> list[str]:
 def _english_espeak(word: str) -> list[str] | None:
     """Optional higher-accuracy backend via espeak-ng, if installed. Returns None if unavailable."""
     try:
-        from phonemizer import phonemize            # type: ignore
+        from phonemizer import phonemize  # type: ignore
     except Exception:
         return None
     try:

@@ -86,9 +86,10 @@ def cer(ref, hyp):
 
 
 def main(args):
-    import whisper
-    from anahad.tts import Anahad
     import scipy.signal as sps
+    import whisper
+
+    from anahad.tts import Anahad
 
     asr = whisper.load_model(args.whisper)
     tts = Anahad(args.voice)

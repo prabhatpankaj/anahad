@@ -44,3 +44,26 @@ anahad-tts = "anahad.tts.speak:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+# Only run Anahad's own tests. `reference/` holds GPL study-only code
+# (sanoTTS) whose test suite is not part of this project.
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# Never lint vendored GPL code, downloaded data, the venv, or archived weights.
+extend-exclude = ["reference", "data", ".venv", "voices/_archive"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+# E501 (line length) and E702 (semicolons) are left to the author's judgment,
+# notably the compact training loops in tools/. The rest are stylistic nits we
+# do not enforce at v0.
+ignore = ["E501", "E702", "E741", "E731", "B011"]
+
+[tool.ruff.lint.per-file-ignores]
+# The sys.path bootstrap at the top of each test/tool must precede imports.
+"tests/*" = ["E402"]
+"tools/*" = ["E402"]

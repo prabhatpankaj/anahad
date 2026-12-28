@@ -1,5 +1,10 @@
 # Anahad
 
+[![CI](https://github.com/prabhatpankaj/anahad/actions/workflows/ci.yml/badge.svg)](https://github.com/prabhatpankaj/anahad/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Model on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20weights-Hugging%20Face-yellow)](https://huggingface.co/prabhatpankaj/anahad-tts)
+
 **A small, open voice & language AI family for Hindi and English.**
 The name comes from *anahad naad* (अनाहद नाद) — the "unstruck, eternal sound".
 
@@ -126,6 +131,14 @@ Key points:
   permissive stack, swap an espeak-free Hindi G2P.
 - **sanoTTS** (GPL-3.0) inspired the early DSP experiments and was studied only —
   its code is **not** copied into or distributed with Anahad.
+
+## Contributing
+
+Contributions are welcome — bug reports, G2P fixes (especially Hindi), docs, and
+model improvements. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the
+checks CI runs, [CHANGELOG.md](CHANGELOG.md) for release history, and
+[SECURITY.md](SECURITY.md) for reporting vulnerabilities privately. If you use
+Anahad in your work, there is a [CITATION.cff](CITATION.cff).
 
 ## Acknowledgements
 

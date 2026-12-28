@@ -16,14 +16,16 @@ import argparse
 import glob
 import os
 import sys
+
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from anahad.tts import synth, model as npmodel  # noqa: E402
+from anahad.tts import model as npmodel
 from anahad.tts import phonemes as ph  # noqa: E402
+from anahad.tts import synth  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 N_CTRL = synth.N_CTRL
